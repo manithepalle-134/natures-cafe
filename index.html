@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDA — Bioluminescent Botanical Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fullscreen 3D Neon Nature Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="vignette-overlay"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#hero" class="logo">
+      <span class="logo-dot"></span>
+      <span>VERDA</span>
+      <span class="logo-sub">BOTANICAL</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-toggle" id="cart-toggle" aria-label="Open Order Cart">
+      <span class="cart-icon">🛒</span>
+      <span>Order</span>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section with Cafe Image -->
+    <section id="hero" class="hero">
+      <div class="hero-card tilt-card" data-tilt data-max="10">
+        <div class="glare"></div>
+        <div class="hero-text">
+          <p class="eyebrow">BIOLUMINESCENT ROASTERY &amp; SANCTUARY</p>
+          <h1>Coffee Grown<br /><span class="neon-text">Under Living Light</span></h1>
+          <p class="hero-desc">
+            Step into a serene neon-forest sanctuary. Move your cursor or touch any object to experience cinematic 3D depth, glowing spores, and artisanal brews crafted from shade-grown estates.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore Menu &amp; Order</a>
+            <a href="https://wa.me/919848012345?text=Hi%20VERDA%20Caf%C3%A9%2C%20I%20would%20like%20to%20book%20a%20table!" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1100&q=85"
+            alt="VERDA Botanical Café Interior"
+            class="hero-img"
+          />
+          <div class="hero-img-badge">Open Daily • 7:30 AM – 11:00 PM</div>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll or Touch to Interact</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Menu & Ordering Section -->
+    <section id="menu" class="section menu-section">
+      <div class="section-header">
+        <p class="eyebrow">SEASONAL HARVEST</p>
+        <h2>Artisanal <span class="neon-text">Menu</span></h2>
+        <p class="section-sub">Touch or hover over any dish for 3D cinematic motion. Add items directly to your order.</p>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-bar" role="tablist">
+        <button class="filter-btn active" data-filter="all">All Offerings</button>
+        <button class="filter-btn" data-filter="coffee">Signature Coffee</button>
+        <button class="filter-btn" data-filter="elixirs">Botanical Elixirs</button>
+        <button class="filter-btn" data-filter="bakery">Artisan Bakery</button>
+      </div>
+
+      <!-- Menu Grid (Populated via JS with dish images) -->
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="section contact-section">
+      <div class="section-header">
+        <p class="eyebrow">FIND US</p>
+        <h2>Contact &amp; <span class="neon-text">Hours</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card tilt-card" data-tilt data-max="12">
+          <div class="glare"></div>
+          <h3>Sanctuary Details</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="label">Address</span>
+              <span class="value">42 Fern Hollow Way, Green Valley Botanical District</span>
+            </li>
+            <li>
+              <span class="label">WhatsApp</span>
+              <span class="value">
+                <a class="whatsapp-inline" href="https://wa.me/919848012345?text=Hi%20VERDA%20Caf%C3%A9!" target="_blank" rel="noopener">
+                  💬 +91 98480 12345 (Chat on WhatsApp)
+                </a>
+              </span>
+            </li>
+            <li>
+              <span class="label">Phone</span>
+              <span class="value"><a href="tel:+919848012345">+91 98480 12345</a></span>
+            </li>
+            <li>
+              <span class="label">Email</span>
+              <span class="value"><a href="mailto:hello@verdacafe.com">hello@verdacafe.com</a></span>
+            </li>
+            <li>
+              <span class="label">Hours</span>
+              <span class="value">Mon – Sun: 7:30 AM – 11:00 PM</span>
+            </li>
+            <li>
+              <span class="label">Instagram</span>
+              <span class="value">@verda.botanical.cafe</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/919848012345?text=Hi%20VERDA%20Caf%C3%A9%2C%20I%20would%20like%20to%20place%20an%20order!" target="_blank" rel="noopener" class="btn btn-whatsapp full-width contact-wa-btn">
+            💬 Order / Reserve on WhatsApp
+          </a>
+        </div>
+
+        <form class="contact-card contact-form tilt-card" id="contact-form" data-tilt data-max="10">
+          <div class="glare"></div>
+          <h3>Reserve a Table or Say Hello</h3>
+          <div class="form-group">
+            <label for="c-name">Your Name</label>
+            <input type="text" id="c-name" required placeholder="e.g. Aarav Nair" />
+          </div>
+          <div class="form-group">
+            <label for="c-phone">Phone / WhatsApp</label>
+            <input type="text" id="c-phone" required placeholder="+91 98xxx xxxxx" />
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Message or Reservation Time</label>
+            <textarea id="c-msg" rows="3" required placeholder="Table for 2 at 7:00 PM..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Send Request</button>
+          <p class="form-status" id="contact-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/919848012345?text=Hi%20VERDA%20Caf%C3%A9!"
+    target="_blank"
+    rel="noopener"
+    class="floating-wa"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+  >
+    💬
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 <strong>VERDA Botanical Café</strong>. Crafted with living light &amp; pure roasts.</p>
+  </footer>
+
+  <!-- Slide-out Order Cart Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button class="close-btn" id="cart-close" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-cart">Your sanctuary tray is empty. Tap any item to add it.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="cart-row">
+        <span>Taxes (5%)</span>
+        <span id="cart-tax">₹0</span>
+      </div>
+      <div class="cart-row total-row">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+
+      <div class="checkout-fields">
+        <input type="text" id="order-name" placeholder="Your Name" />
+        <select id="order-type">
+          <option value="Dine-In (Table Service)">Dine-In (Table Service)</option>
+          <option value="Takeaway Pickup">Takeaway Pickup</option>
+          <option value="Local Delivery">Local Delivery</option>
+        </select>
+        <input type="text" id="order-note" placeholder="Table # or special notes (optional)" />
+      </div>
+      <button class="btn btn-primary full-width" id="place-order-btn">Place Order</button>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal" id="order-modal" aria-hidden="true">
+    <div class="modal-card tilt-card" data-tilt data-max="12">
+      <div class="glare"></div>
+      <div class="modal-icon">🌱</div>
+      <h3>Order Confirmed!</h3>
+      <p id="order-summary-text"></p>
+      <div class="modal-actions">
+        <a id="wa-order-link" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">Send Order on WhatsApp</a>
+        <button class="btn btn-ghost" id="modal-close-btn">Back to Sanctuary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Added to tray</div>
+
+  <!-- Three.js for 3D Neon Nature Background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
